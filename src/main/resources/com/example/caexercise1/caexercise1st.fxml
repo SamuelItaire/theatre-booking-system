@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.caexercise1.HelloController">
+    <children>
+        <TabPane fx:id="tabPane" prefHeight="409.0" prefWidth="640.0" style="-fx-background-color: #FFA07A;" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab style="background-color: #90EE90;" text="Show">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" style="-fx-background-color: #ADD8E6;">
+                            <children>
+                                <TextField fx:id="showName" layoutX="85.0" layoutY="41.0" promptText="Show Name" style="-fx-background-color: #FFB6C1;">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></TextField>
+                                <Spinner fx:id="runningTime" layoutX="85.0" layoutY="77.0" style="-fx-background-color: #FFB6C1;" />
+                                <DatePicker fx:id="startDate" layoutX="73.0" layoutY="128.0" promptText="start date" style="-fx-background-color: #FFB6C1;" />
+                                <DatePicker fx:id="endDate" layoutX="73.0" layoutY="173.0" promptText="end date" />
+                                <Spinner fx:id="balconyPrice" layoutX="85.0" layoutY="266.0" />
+                                <Spinner fx:id="stallPrice" layoutX="86.0" layoutY="222.0" />
+                                <Spinner fx:id="circlePrice" layoutX="86.0" layoutY="306.0" />
+                                <ListView fx:id="showsList" layoutX="405.0" layoutY="28.0" prefHeight="200.0" prefWidth="200.0" />
+                                <Button layoutX="357.0" layoutY="278.0" mnemonicParsing="false" onAction="#onAddShowButtonClick" style="-fx-background-color: #FFB6C1;" text="add" />
+                                <Button layoutX="422.0" layoutY="278.0" mnemonicParsing="false" onAction="#onDeleteShowButtonClick" style="-fx-background-color: #FFB6C1;" text="delete" />
+                                <Button layoutX="493.0" layoutY="278.0" mnemonicParsing="false" style="-fx-background-color: #FFB6C1;" text="reset" />
+                                <Button layoutX="409.0" layoutY="318.0" mnemonicParsing="false" onAction="#onResetFacilityButtonClick" style="-fx-background-color: #00008B;" text="Factory reset" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Performance">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" style="-fx-background-color: #ADD8E6;">
+                            <children>
+                                <ComboBox fx:id="performancesTime" layoutX="75.0" layoutY="86.0" prefWidth="150.0" promptText="time" style="-fx-background-color: #FFB6C1;" />
+                                <ComboBox fx:id="performancesName" layoutX="75.0" layoutY="141.0" prefWidth="150.0" promptText="name" style="-fx-background-color: #FFB6C1;" />
+                                <ListView fx:id="performancesList" layoutX="329.0" layoutY="53.0" prefHeight="261.0" prefWidth="264.0" />
+                                <Button layoutX="88.0" layoutY="254.0" mnemonicParsing="false" onAction="#onAddPerformanceButtonClick" style="-fx-background-color: #FFB6C1;" text="add" />
+                                <DatePicker fx:id="performanceDate" layoutX="63.0" layoutY="195.0" promptText="date" />
+                                <Button layoutX="176.0" layoutY="254.0" mnemonicParsing="false" onAction="#onDeletePerformanceButtonClick" style="-fx-background-color: #FFB6C1;" text="delete" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Customer">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" style="-fx-background-color: #ADD8E6;">
+                            <children>
+                                <TextField fx:id="customerName" layoutX="123.0" layoutY="80.0" promptText="customer name" style="-fx-background-color: #FFB6C1;" />
+                                <TextField fx:id="phoneNumber" layoutX="123.0" layoutY="193.0" promptText="phone number" style="-fx-background-color: #FFB6C1;" />
+                                <TextField fx:id="email" layoutX="123.0" layoutY="139.0" promptText="email" style="-fx-background-color: #FFB6C1;" />
+                                <ListView fx:id="customersList" layoutX="332.0" layoutY="71.0" prefHeight="222.0" prefWidth="266.0" />
+                                <Button layoutX="105.0" layoutY="262.0" mnemonicParsing="false" onAction="#onAddCustomerButtonClick" style="-fx-background-color: #FFA07A;" text="add" />
+                                <Button layoutX="204.0" layoutY="262.0" mnemonicParsing="false" onAction="#onDeleteCustomerButtonClick" style="-fx-background-color: #FFA07A;" text="delete" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Booking">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" style="-fx-background-color: #ADD8E6;">
+                            <children>
+                                <ComboBox fx:id="performanceInfo" layoutX="96.0" layoutY="100.0" prefWidth="150.0" promptText="performances" />
+                                <ComboBox fx:id="customersInfo" layoutX="382.0" layoutY="100.0" prefWidth="150.0" promptText="customers" />
+                                <ListView fx:id="bookingsList" layoutX="372.0" layoutY="157.0" prefHeight="200.0" prefWidth="200.0" />
+                                <Button layoutX="253.0" layoutY="208.0" mnemonicParsing="false" onAction="#onAddBookingButtonClick" style="-fx-background-color: #FFA07A;" text="add" />
+                                <TextField fx:id="seatsSelected" layoutX="246.0" layoutY="53.0" promptText="seat selection" style="-fx-background-color: #FFB6C1;" />
+                                <ListView fx:id="availableSeatList" layoutX="25.0" layoutY="157.0" prefHeight="200.0" prefWidth="200.0" />
+                                <Button layoutX="313.0" layoutY="208.0" mnemonicParsing="false" onAction="#onResetBookingFieldsButtonClick" style="-fx-background-color: #FFA07A;" text="reset" />
+                                <Button layoutX="279.0" layoutY="257.0" mnemonicParsing="false" onAction="#onDeleteBookingButtonClick" style="-fx-background-color: #FFA07A;" text="delete" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+            <Tab text="Seating Layout">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <GridPane fx:id="seatingGrid" layoutX="44.0" layoutY="14.0" style="-fx-background-image: #ADD8E6;">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</VBox>
